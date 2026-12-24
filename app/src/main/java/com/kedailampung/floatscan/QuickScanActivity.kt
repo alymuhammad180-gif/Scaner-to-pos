@@ -83,7 +83,9 @@ class QuickScanActivity : AppCompatActivity() {
                                 runOnUiThread {
                                     ClipboardHelper.copy(this, value)
                                     BarcodeAccessibilityService.fillLastField(value)
-                                    finish()
+                                    finishAndRemoveTask()
+                                    @Suppress("DEPRECATION")
+                                    overridePendingTransition(0, 0)
                                 }
                             }
                         }
