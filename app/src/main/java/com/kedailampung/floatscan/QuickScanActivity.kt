@@ -3,6 +3,8 @@ package com.kedailampung.floatscan
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.util.Size
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -31,7 +33,7 @@ class QuickScanActivity : AppCompatActivity() {
         if (granted) startCamera()
         else {
             Toast.makeText(this, "Izin kamera diperlukan", Toast.LENGTH_SHORT).show()
-            finish()
+            finishAndRemoveTask()
         }
     }
 
@@ -82,12 +84,17 @@ class QuickScanActivity : AppCompatActivity() {
                                 scanned = true
                                 runOnUiThread {
                                     ClipboardHelper.copy(this, value)
-    BarcodeAccessibilityService.fillLastField(value)
-    finishAndRemoveTask()
-    moveTaskToBack(true)
-    BarcodeAccessibilityService.goBackToPreviousApp()
-    @Suppress("DEPRECATION")
-    overridePendingTransition(0, 0)
+                                    val filled = BarcodeAccessibilityService.fillLastField(value)
+                                    finishAndRemoveTask()
+                                    moveTaskToBack(true)
+                                    @Suppress("DEPRECATION")
+                                    overridePendingTransition(0, 0)
+
+                                    if (!filled) {
+                                        Handler(Looper.getMainLooper()).postDelayed({
+                                            BarcodeAccessibilityService.goBackToPreviousApp()
+                                        }, 120)
+                                    }
                                 }
                             }
                         }
