@@ -27,6 +27,8 @@
             android:name=".QuickScanActivity"
             android:excludeFromRecents="true"
             android:exported="false"
+            android:finishOnTaskLaunch="true"
+            android:taskAffinity=".scan_task"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
 
         <service
