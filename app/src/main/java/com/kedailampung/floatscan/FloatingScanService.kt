@@ -11,12 +11,21 @@ import android.os.Build
 import android.os.IBinder
 import android.view.Gravity
 import android.view.MotionEvent
+import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import kotlin.math.abs
 
 class FloatingScanService : Service() {
+
+    companion object {
+        var instance: FloatingScanService? = null
+
+        fun setBubbleVisible(visible: Boolean) {
+            instance?.updateBubbleVisibility(visible)
+        }
+    }
 
     private lateinit var windowManager: WindowManager
     private lateinit var floatingButton: TextView
@@ -25,6 +34,7 @@ class FloatingScanService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        instance = this
         startAsForeground()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
@@ -97,6 +107,13 @@ class FloatingScanService : Service() {
         windowManager.addView(floatingButton, params)
     }
 
+    fun updateBubbleVisibility(visible: Boolean) {
+        if (!::floatingButton.isInitialized) return
+        floatingButton.post {
+            floatingButton.visibility = if (visible) View.VISIBLE else View.GONE
+        }
+    }
+
     private fun startAsForeground() {
         val channelId = "floatscan_channel"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -117,6 +134,7 @@ class FloatingScanService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        instance = null
         if (::floatingButton.isInitialized) {
             windowManager.removeView(floatingButton)
         }
