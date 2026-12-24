@@ -8,22 +8,29 @@ import android.view.accessibility.AccessibilityNodeInfo
 class BarcodeAccessibilityService : AccessibilityService() {
 
     companion object {
-        private var lastFocusedNode: AccessibilityNodeInfo? = null
+    var instance: BarcodeAccessibilityService? = null
+    private var lastFocusedNode: AccessibilityNodeInfo? = null
 
-        fun fillLastField(text: String): Boolean {
-            val node = lastFocusedNode ?: return false
-            return try {
-                val args = Bundle().apply {
-                    putCharSequence(
-                        AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
-                        text
-                    )
-                }
-                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-            } catch (_: Exception) {
-                false
+    fun fillLastField(text: String): Boolean {
+        val node = lastFocusedNode ?: return false
+        return try {
+            val args = Bundle().apply {
+                putCharSequence(
+                    AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                    text
+                )
             }
+            node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+        } catch (_: Exception) {
+            false
         }
+    }
+
+    fun goBackToPreviousApp() {
+        instance?.performGlobalAction(GLOBAL_ACTION_BACK)
+    }
+}
+
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
