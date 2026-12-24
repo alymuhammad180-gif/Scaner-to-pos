@@ -80,7 +80,11 @@ class FloatingScanService : Service() {
                 MotionEvent.ACTION_UP -> {
                     if (abs(event.rawX - touchX) < 12 && abs(event.rawY - touchY) < 12) {
                         val i = Intent(this, QuickScanActivity::class.java).apply {
-                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            addFlags(
+                                Intent.FLAG_ACTIVITY_NEW_TASK or
+                                Intent.FLAG_ACTIVITY_NO_ANIMATION or
+                                Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
+                            )
                         }
                         startActivity(i)
                     }
