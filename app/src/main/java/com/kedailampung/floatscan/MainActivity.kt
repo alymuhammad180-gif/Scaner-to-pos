@@ -33,14 +33,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btnScanNow = Button(this).apply {
-            text = "Scan Barcode Sekarang (Auto-Copy)"
+            text = "SCAN BARCODE SEKARANG (AUTO-COPY)"
             setOnClickListener {
                 startActivity(Intent(this@MainActivity, QuickScanActivity::class.java))
             }
         }
 
         val btnOverlay = Button(this).apply {
-            text = "1. Izinkan Ikon Mengambang (Overlay)"
+            text = "IZINKAN IKON MENGAMBANG (OVERLAY)"
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     startActivity(
@@ -56,14 +56,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btnAccess = Button(this).apply {
-            text = "2. Aktifkan Aksesibilitas (Auto-Fill)"
+            text = "AKTIFKAN AKSESIBILITAS (AUTO-FILL)"
             setOnClickListener {
                 startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
             }
         }
 
         val btnStartFloat = Button(this).apply {
-            text = "3. Nyalakan Ikon Mengambang"
+            text = "NYALAKAN IKON MENGAMBANG"
             setOnClickListener {
                 if (!Settings.canDrawOverlays(this@MainActivity)) {
                     Toast.makeText(this@MainActivity, "Izinkan overlay terlebih dahulu", Toast.LENGTH_SHORT).show()
@@ -80,7 +80,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         val btnStopFloat = Button(this).apply {
-            text = "Matikan Ikon Mengambang"
+            text = "MATIKAN IKON MENGAMBANG"
             setOnClickListener {
                 stopService(Intent(this@MainActivity, FloatingScanService::class.java))
             }
