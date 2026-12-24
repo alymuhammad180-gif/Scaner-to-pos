@@ -10,7 +10,9 @@
 
     <application
         android:allowBackup="true"
-        android:label="FloatScan Auto-Copy"
+        android:icon="@drawable/icon"
+        android:label="Scan Barcode"
+        android:roundIcon="@drawable/icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.Light.NoActionBar">
 
