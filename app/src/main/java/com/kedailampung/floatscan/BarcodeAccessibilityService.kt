@@ -8,29 +8,32 @@ import android.view.accessibility.AccessibilityNodeInfo
 class BarcodeAccessibilityService : AccessibilityService() {
 
     companion object {
-    var instance: BarcodeAccessibilityService? = null
-    private var lastFocusedNode: AccessibilityNodeInfo? = null
+        var instance: BarcodeAccessibilityService? = null
+        private var lastFocusedNode: AccessibilityNodeInfo? = null
 
-    fun fillLastField(text: String): Boolean {
-        val node = lastFocusedNode ?: return false
-        return try {
-            val args = Bundle().apply {
-                putCharSequence(
-                    AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
-                    text
-                )
+        fun fillLastField(text: String): Boolean {
+            val node = lastFocusedNode ?: return false
+            return try {
+                val args = Bundle().apply {
+                    putCharSequence(
+                        AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE,
+                        text
+                    )
+                }
+                node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+            } catch (_: Exception) {
+                false
             }
-            node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
-        } catch (_: Exception) {
-            false
+        }
+
+        fun goBackToPreviousApp(): Boolean {
+            return instance?.performGlobalAction(GLOBAL_ACTION_BACK) ?: false
         }
     }
 
-    fun goBackToPreviousApp() {
-        instance?.performGlobalAction(GLOBAL_ACTION_BACK)
-    }
-}
-
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        instance = this
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -44,6 +47,7 @@ class BarcodeAccessibilityService : AccessibilityService() {
 
     override fun onDestroy() {
         super.onDestroy()
+        instance = null
         lastFocusedNode = null
     }
 }
